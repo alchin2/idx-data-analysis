@@ -26,9 +26,13 @@ echo "Stage 0: combine + residential filter"
 python preprocessing/preprocess.py
 
 #stage 1-4
+echo "Stage 1: null analysis"
 jupyter nbconvert --execute --to notebook --log-level="ERROR" null_analysis.ipynb > /dev/null 2>&1
+echo "Stage 2: mortgage merge"
 jupyter nbconvert --execute --to notebook --log-level="ERROR" preprocessing/mortgage/merge.ipynb > /dev/null 2>&1
+echo "Stage 3: validation"
 jupyter nbconvert --execute --to notebook --log-level="ERROR" validation.ipynb > /dev/null 2>&1
+echo "Stage 4: school districting"
 jupyter nbconvert --execute --to notebook --log-level="ERROR" school_districting.ipynb > /dev/null 2>&1
 
 
